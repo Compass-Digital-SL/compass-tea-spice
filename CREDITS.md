@@ -10,13 +10,13 @@ They stand in for the shop's own photographs in this concept.
 | Chapter 2, plucking | Praveen Maleesha | https://unsplash.com/photos/eoRz7pPry5Y |
 | Chapter 3, spices | Anju Ravindranath | https://unsplash.com/photos/Nihdo084Yos |
 | Chapter 4, packing, and the leaf inside the 3D chest | petr sidorov | https://unsplash.com/photos/T9yWxecVV2Q |
-| Chapter 5, gift and cup | Drew Jemmett | https://unsplash.com/photos/qEcWgrTG578 |
+| Chapter 5, gift (a bowl of tea) | Drew Jemmett | https://unsplash.com/photos/qEcWgrTG578 |
 | Tray: terraces (Cameron Highlands, Malaysia) | Paul-Vincent Roll | https://unsplash.com/photos/c61jL_NpAn8 |
 | Tray: pluckers | Praveen Maleesha | https://unsplash.com/photos/Qjbu8uEnyeo |
 | Tray: cinnamon | Marta Matyszczyk | https://unsplash.com/photos/yGFJqsMKeJ4 |
-| Tray: loose leaf | Alice Pasqual | https://unsplash.com/photos/xdD-x2Y2SPI |
-| Tray: spice bowls | Marion Botella | https://unsplash.com/photos/uaHShoIDGeo |
-| Tray: Colombo | Dmitriy Sarychev | https://unsplash.com/photos/3woG_-iMA20 |
+| Tray: tea spoons | Alice Pasqual | https://unsplash.com/photos/xdD-x2Y2SPI |
+| Tray: spice table | Marion Botella | https://unsplash.com/photos/uaHShoIDGeo |
+| Tray: tasting cups (Colombo) | Dmitriy Sarychev | https://unsplash.com/photos/3woG_-iMA20 |
 
 ## Code and fonts
 

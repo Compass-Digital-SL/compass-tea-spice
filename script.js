@@ -125,7 +125,10 @@ function setupDial() {
     history.replaceState(null, '', hrefs[i]);
   });
 
+  let openedAt = 0;
+  face.addEventListener('click', () => (openedAt = scrollY));
   const tick = () => {
+    if (dial.classList.contains('is-open') && Math.abs(scrollY - openedAt) > 120) close();
     const max = document.documentElement.scrollHeight - innerHeight;
     const p = max > 0 ? scrollY / max : 0;
     arc.style.strokeDashoffset = `${circumference * (1 - p)}`;

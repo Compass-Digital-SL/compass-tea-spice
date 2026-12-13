@@ -1,0 +1,10 @@
+{
+  "name": "compass-tea-spice",
+  "private": true,
+  "description": "Leafquill, a Ceylon tea and spice landing page concept by Compass Digital. Static site, no build step.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

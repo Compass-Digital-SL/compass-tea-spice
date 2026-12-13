@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leafquill Ceylon tea and spices | Compass Digital concept</title>
+  <meta name="description" content="Leafquill is a Compass Digital concept for a Ceylon tea and spice counter: turn a 3D tea chest, follow leaf from estate to gift box, then write an order note.">
+  <link rel="canonical" href="https://compass-tea-spice.vercel.app/">
+  <meta name="theme-color" content="#F3F1E8">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://compass-tea-spice.vercel.app/">
+  <meta property="og:title" content="Leafquill Ceylon tea and spices, a Compass Digital concept">
+  <meta property="og:description" content="Turn a 3D tea chest and follow Ceylon leaf from estate to gift box. A sample landing page by Compass Digital.">
+  <meta property="og:image" content="https://compass-tea-spice.vercel.app/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/gilda-display-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.bundle.js" } }</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Leafquill",
+        "url": "https://compass-tea-spice.vercel.app/",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Organization",
+        "name": "Leafquill",
+        "url": "https://compass-tea-spice.vercel.app/",
+        "description": "Leafquill is a fictional Ceylon tea and spice counter, made as a Compass Digital portfolio concept. It is not a real shop.",
+        "brand": { "@type": "Brand", "name": "Leafquill" },
+        "creator": { "@type": "Organization", "name": "Compass Digital" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#order">Skip to the order note</a>
+
+  <header class="mark" id="top">
+    <a class="mark-brand" href="#top" aria-label="Leafquill, back to the chest">
+      <svg class="mark-quill" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30c6-2 14-10 22-22" /><path d="M11 31c7-1 16-9 22-21" /><path d="M14 33c6 0 15-8 20-19" /></svg>
+      <span>Leafquill</span>
+    </a>
+    <a class="mark-order" href="#order">Write your order</a>
+  </header>
+
+  <main>
+    <section class="story" id="story" aria-label="From estate to gift box">
+      <div class="story-pin">
+        <div class="stage">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <p class="stage-hint" aria-hidden="true"><span class="hint-ring"></span>Drag to turn the chest</p>
+        </div>
+
+        <div class="chapters">
+          <div class="chapter chapter-hero" data-stop="0">
+            <div class="card">
+              <p class="eyebrow">Ceylon tea &amp; spice counter · Compass Digital concept</p>
+              <h1>Ceylon tea and spices, weighed and packed to your note</h1>
+              <p class="lead">Leafquill is a sample brand. Scroll and the view walks round one tea chest: estate, plucking, the spice table, the scales, and the gift box with your card in it.</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="#order">Write your order</a>
+                <a class="btn btn-quiet" href="#estate">Start at the estate</a>
+              </div>
+            </div>
+          </div>
+
+          <article class="chapter" id="estate" data-panel="0" aria-labelledby="estate-h">
+            <figure class="ch-photo">
+              <img src="https://images.unsplash.com/photo-1760532511219-c8b7566f90af?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" data-texture="https://images.unsplash.com/photo-1760532511219-c8b7566f90af?auto=format&amp;fit=crop&amp;w=1600&amp;q=70" alt="Rows of tea bushes on a hillside estate near Nuwara Eliya, Sri Lanka" width="1200" height="800" crossorigin="anonymous">
+              <figcaption>Nuwara Eliya. Photo: Erik Esly, Unsplash</figcaption>
+            </figure>
+            <div class="card">
+              <p class="eyebrow"><span class="num">01</span> Estate</p>
+              <h2 id="estate-h">High-grown leaf from the hill country</h2>
+              <p>Cool hills, slow growth, bright cups. The chest starts its trip where the bushes run in rows round the slope, and the note you write later says which hills you want.</p>
+            </div>
+          </article>
+
+          <article class="chapter" id="plucking" data-panel="1" aria-labelledby="plucking-h">
+            <figure class="ch-photo">
+              <img src="https://images.unsplash.com/photo-1755099341681-2a67dfc23584?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" data-texture="https://images.unsplash.com/photo-1755099341681-2a67dfc23584?auto=format&amp;fit=crop&amp;w=1600&amp;q=70" alt="A tea plucker on a Sri Lankan estate with a basket of fresh leaf" width="1200" height="800" loading="lazy" crossorigin="anonymous">
+              <figcaption>Sri Lanka. Photo: Praveen Maleesha, Unsplash</figcaption>
+            </figure>
+            <div class="card">
+              <p class="eyebrow"><span class="num">02</span> Plucking</p>
+              <h2 id="plucking-h">Two leaves and a bud, picked by hand</h2>
+              <p>Only the top of each shoot goes in the basket. That fine pluck is what the chest is for: leaf kept whole, dry and dark until someone opens it at the counter.</p>
+            </div>
+          </article>
+
+          <article class="chapter" id="spices" data-panel="2" aria-labelledby="spices-h">
+            <figure class="ch-photo">
+              <img src="https://images.unsplash.com/photo-1716816211590-c15a328a5ff0?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" data-texture="https://images.unsplash.com/photo-1716816211590-c15a328a5ff0?auto=format&amp;fit=crop&amp;w=1600&amp;q=70" alt="Cinnamon quills, cloves and whole spices laid out on a table" width="1200" height="800" loading="lazy" crossorigin="anonymous">
+              <figcaption>Photo: Anju Ravindranath, Unsplash</figcaption>
+            </figure>
+            <div class="card">
+              <p class="eyebrow"><span class="num">03</span> Spices</p>
+              <h2 id="spices-h">Cinnamon, cloves and pepper from the spice table</h2>
+              <p>Watch the quills lift off the table as the lid opens. Pick one spice to go in beside the tea, or none at all, and it is wrapped on its own so the leaf keeps its own smell.</p>
+            </div>
+          </article>
+
+          <article class="chapter" id="packing" data-panel="3" aria-labelledby="packing-h">
+            <figure class="ch-photo">
+              <img src="https://images.unsplash.com/photo-1628153792464-21bffac488d4?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" data-texture="https://images.unsplash.com/photo-1628153792464-21bffac488d4?auto=format&amp;fit=crop&amp;w=1600&amp;q=70" alt="Close view of dry black tea leaf" width="1200" height="800" loading="lazy" crossorigin="anonymous">
+              <figcaption>Photo: petr sidorov, Unsplash</figcaption>
+            </figure>
+            <div class="card">
+              <p class="eyebrow"><span class="num">04</span> Packing</p>
+              <h2 id="packing-h">Weighed by the gram, sealed in the chest</h2>
+              <p>The lid is open now: foil lining, leaf inside. Your note sets the weight, from a 100 g taste to a full kilo, and the slip that comes back lists it line by line.</p>
+            </div>
+          </article>
+
+          <article class="chapter" id="gift" data-panel="4" aria-labelledby="gift-h">
+            <figure class="ch-photo">
+              <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" data-texture="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&amp;fit=crop&amp;w=1600&amp;q=70" alt="A cup of tea poured beside loose leaf on a table" width="1200" height="800" loading="lazy" crossorigin="anonymous">
+              <figcaption>Photo: Drew Jemmett, Unsplash</figcaption>
+            </figure>
+            <div class="card">
+              <p class="eyebrow"><span class="num">05</span> Gift</p>
+              <h2 id="gift-h">Packed as a gift, with a card in your words</h2>
+              <p>The lid shuts and a cinnamon-red ribbon ties the chest. Choose a chest tin, a gift box or a plain pouch, and write the line that goes on the card.</p>
+            </div>
+          </article>
+
+          <div class="chapter chapter-outro" data-stop="6">
+            <div class="card">
+              <p class="eyebrow">Five stops, one chest</p>
+              <h2 class="h-outro">Now write the note it is packed from</h2>
+              <a class="btn btn-primary" href="#order">Write your order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="photos" id="photos" aria-labelledby="photos-h">
+      <div class="section-head">
+        <p class="eyebrow">The tasting tray</p>
+        <h2 id="photos-h">Leaf, spice and cup, laid out on the tray</h2>
+        <p class="notice">Stock photographs from Unsplash stand in for the shop's own pictures in this concept.</p>
+      </div>
+      <div class="tray">
+        <div class="tray-plane">
+          <button class="tray-card" type="button" data-credit="Cameron Highlands, Malaysia. Photo: Paul-Vincent Roll, Unsplash">
+            <img src="https://images.unsplash.com/photo-1470087167738-6aa485ff65dc?auto=format&amp;fit=crop&amp;w=800&amp;q=70" data-large="https://images.unsplash.com/photo-1470087167738-6aa485ff65dc?auto=format&amp;fit=crop&amp;w=1600&amp;q=75" alt="Terraced tea fields seen from above" width="800" height="600" loading="lazy">
+            <span>Terraces</span>
+          </button>
+          <button class="tray-card" type="button" data-credit="Sri Lanka. Photo: Praveen Maleesha, Unsplash">
+            <img src="https://images.unsplash.com/photo-1755100283596-e4c13e88de71?auto=format&amp;fit=crop&amp;w=800&amp;q=70" data-large="https://images.unsplash.com/photo-1755100283596-e4c13e88de71?auto=format&amp;fit=crop&amp;w=1600&amp;q=75" alt="Tea pluckers working between rows of bushes in Sri Lanka" width="800" height="600" loading="lazy">
+            <span>Pluckers</span>
+          </button>
+          <button class="tray-card" type="button" data-credit="Photo: Marta Matyszczyk, Unsplash">
+            <img src="https://images.unsplash.com/photo-1553499944-e4297a0af1bd?auto=format&amp;fit=crop&amp;w=800&amp;q=70" data-large="https://images.unsplash.com/photo-1553499944-e4297a0af1bd?auto=format&amp;fit=crop&amp;w=1600&amp;q=75" alt="Cinnamon sticks tied in a bundle" width="800" height="600" loading="lazy">
+            <span>Cinnamon</span>
+          </button>
+          <button class="tray-card" type="button" data-credit="Photo: Alice Pasqual, Unsplash">
+            <img src="https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?auto=format&amp;fit=crop&amp;w=800&amp;q=70" data-large="https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?auto=format&amp;fit=crop&amp;w=1600&amp;q=75" alt="Loose tea and a cup arranged on a wooden surface" width="800" height="600" loading="lazy">
+            <span>Loose leaf</span>
+          </button>
+          <button class="tray-card" type="button" data-credit="Photo: Marion Botella, Unsplash">
+            <img src="https://images.unsplash.com/photo-1581600140682-d4e68c8cde32?auto=format&amp;fit=crop&amp;w=800&amp;q=70" data-large="https://images.unsplash.com/photo-1581600140682-d4e68c8cde32?auto=format&amp;fit=crop&amp;w=1600&amp;q=75" alt="Whole spices in small bowls" width="800" height="600" loading="lazy">
+            <span>Spice bowls</span>
+          </button>
+          <button class="tray-card" type="button" data-credit="Colombo, Sri Lanka. Photo: Dmitriy Sarychev, Unsplash">
+            <img src="https://images.unsplash.com/photo-1765153743332-949b8d623d92?auto=format&amp;fit=crop&amp;w=800&amp;q=70" data-large="https://images.unsplash.com/photo-1765153743332-949b8d623d92?auto=format&amp;fit=crop&amp;w=1600&amp;q=75" alt="A street scene in Colombo, Sri Lanka" width="800" height="600" loading="lazy">
+            <span>Colombo</span>
+          </button>
+        </div>
+      </div>
+      <dialog id="viewer" aria-label="Photo viewer">
+        <img id="viewer-img" src="data:," alt="" width="1600" height="1067">
+        <p id="viewer-credit"></p>
+        <div class="viewer-controls">
+          <button type="button" id="viewer-prev">Previous photo</button>
+          <button type="button" id="viewer-next">Next photo</button>
+          <button type="button" id="viewer-close">Close</button>
+        </div>
+      </dialog>
+    </section>
+
+    <section class="order" id="order" aria-labelledby="order-h">
+      <div class="section-head">
+        <p class="eyebrow">Order note</p>
+        <h2 id="order-h">Write it as a sentence, get back a packing slip</h2>
+        <p class="notice">Sample note for this concept: the teas, spices and packing below are illustrative. Nothing is paid or confirmed here. The slip goes to Compass Digital, who made this page.</p>
+      </div>
+
+      <form class="note" id="note-form" novalidate>
+        <p class="note-sentence">
+          I'd like
+          <label class="blank"><span class="sr">Weight</span><select name="weight"><option>100 g</option><option selected>250 g</option><option>500 g</option><option>1 kg</option></select></label>
+          of
+          <label class="blank"><span class="sr">Tea</span><select name="tea"><option selected>Dimbula high-grown</option><option>Nuwara Eliya</option><option>Uva</option><option>Ruhuna low-grown</option><option>Ceylon green tea</option></select></label>
+          tea, with
+          <label class="blank"><span class="sr">Spice</span><select name="spice"><option selected>cinnamon quills</option><option>cloves</option><option>black pepper</option><option>cardamom</option><option>no spices</option></select></label>,
+          packed in
+          <label class="blank"><span class="sr">Packing</span><select name="packing"><option selected>a tea-chest tin</option><option>a gift box</option><option>a simple pouch</option></select></label>
+          for
+          <label class="blank blank-date"><span class="sr">Date needed, optional</span><input type="date" name="date"></label>.
+          The card reads
+          <label class="blank"><span class="sr">Card message, optional</span><input type="text" name="card" maxlength="80" placeholder="Happy birthday, Amma" autocomplete="off"></label>.
+        </p>
+        <p class="note-sentence note-sign">
+          From
+          <label class="blank"><span class="sr">Your name</span><input type="text" name="name" required autocomplete="name" placeholder="your name"></label>,
+          on
+          <label class="blank"><span class="sr">Your phone</span><input type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="phone number"></label>.
+        </p>
+        <p class="errors"><span id="name-error" class="err"></span> <span id="phone-error" class="err"></span> <span id="date-error" class="err"></span></p>
+        <button class="btn btn-primary" type="submit">Fill the packing slip</button>
+        <p class="status" id="note-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="slip" id="slip" hidden>
+        <div class="slip-paper">
+          <p class="slip-stamp" aria-hidden="true">Sample</p>
+          <h3 id="slip-title" tabindex="-1">Leafquill packing slip</h3>
+          <p class="slip-meta"><span>No. <span id="slip-no"></span></span><span id="slip-date"></span></p>
+          <dl id="slip-lines"></dl>
+          <p class="slip-foot">Price and delivery come back in the reply. Nothing is paid or confirmed here.</p>
+        </div>
+        <div class="slip-actions">
+          <a class="btn btn-primary" id="send-wa" href="#order" target="_blank" rel="noopener">Send slip on WhatsApp</a>
+          <a class="btn btn-quiet" id="send-mail" href="#order">Send slip by email</a>
+          <button class="btn btn-text" type="button" id="slip-edit">Edit the note</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="dial" aria-label="Chapters">
+    <button class="dial-face" type="button" aria-expanded="false" aria-controls="dial-stops">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="dial-track" cx="60" cy="60" r="50" />
+        <circle class="dial-progress" cx="60" cy="60" r="50" />
+        <g class="dial-ticks">
+          <line x1="60" y1="4" x2="60" y2="12" /><line x1="60" y1="4" x2="60" y2="12" transform="rotate(45 60 60)" />
+          <line x1="60" y1="4" x2="60" y2="12" transform="rotate(90 60 60)" /><line x1="60" y1="4" x2="60" y2="12" transform="rotate(135 60 60)" />
+          <line x1="60" y1="4" x2="60" y2="12" transform="rotate(180 60 60)" /><line x1="60" y1="4" x2="60" y2="12" transform="rotate(225 60 60)" />
+          <line x1="60" y1="4" x2="60" y2="12" transform="rotate(270 60 60)" /><line x1="60" y1="4" x2="60" y2="12" transform="rotate(315 60 60)" />
+        </g>
+        <g class="dial-needle"><path d="M60 20 C67 34 67 48 60 60 C53 48 53 34 60 20 Z" /><path class="dial-vein" d="M60 24 V60" /></g>
+        <circle class="dial-hub" cx="60" cy="60" r="5" />
+      </svg>
+      <span class="dial-text"><span class="dial-now">Chest</span><span class="dial-count">1 of 8</span></span>
+      <span class="sr">Open the chapter dial</span>
+    </button>
+    <ol class="dial-stops" id="dial-stops">
+      <li style="--k:0"><a href="#top">Chest</a></li>
+      <li style="--k:1"><a href="#estate">Estate</a></li>
+      <li style="--k:2"><a href="#plucking">Plucking</a></li>
+      <li style="--k:3"><a href="#spices">Spices</a></li>
+      <li style="--k:4"><a href="#packing">Packing</a></li>
+      <li style="--k:5"><a href="#gift">Gift</a></li>
+      <li style="--k:6"><a href="#photos">Photos</a></li>
+      <li style="--k:7"><a href="#order">Order</a></li>
+    </ol>
+  </nav>
+
+  <footer class="foot">
+    <div class="foot-brand">
+      <p class="foot-name">Leafquill</p>
+      <p>Leafquill is a fictional tea and spice brand, a portfolio concept by Compass Digital. It is not a real shop and nothing here is for sale.</p>
+    </div>
+    <div class="foot-contact">
+      <p class="foot-label">Talk to Compass Digital</p>
+      <ul>
+        <li><a data-contact="whatsapp" href="#order">WhatsApp</a></li>
+        <li><a data-contact="email" href="#order">Email</a></li>
+        <li><a data-contact="phone" href="#order">Phone</a></li>
+        <li><span data-contact="address">Colombo</span></li>
+      </ul>
+    </div>
+    <div class="foot-credits">
+      <p class="foot-label">Photographs</p>
+      <p>From Unsplash under the Unsplash License: Erik Esly, Praveen Maleesha, Anju Ravindranath, petr sidorov, Drew Jemmett, Paul-Vincent Roll, Marta Matyszczyk, Alice Pasqual, Marion Botella, Dmitriy Sarychev. Full list in CREDITS.md.</p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="script.js?v=1"></script>
+</body>
+</html>

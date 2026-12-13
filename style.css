@@ -135,6 +135,10 @@ button, input, select { font: inherit; color: inherit; }
   .chapter[data-panel]:nth-of-type(odd) .ch-photo { order: 2; }
 }
 .chapter-hero { min-height: 72vh; align-content: center; }
+.hero-still { margin: 0; position: relative; }
+.hero-still img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 200px 200px var(--radius) var(--radius); }
+@media (min-width: 900px) { .chapter-hero { grid-template-columns: 1.2fr 0.8fr; gap: 3.5rem; } .hero-still { order: 2; } }
+.has-3d .hero-still { display: none; }
 .chapter-hero .card { max-width: 46rem; }
 .chapter-hero .card::after {
   content: ''; display: block; width: 7rem; height: 10px; margin-top: 2.2rem;
@@ -195,8 +199,8 @@ button, input, select { font: inherit; color: inherit; }
 }
 
 /* ---------- compass dial ---------- */
-.dial { position: fixed; left: var(--gutter); bottom: 1.2rem; z-index: 45; --r: 168px; --dir: 1; }
-@media (max-width: 767px) { .dial { left: auto; right: 1rem; bottom: 1rem; --r: 150px; --dir: -1; } }
+.dial { position: fixed; left: var(--gutter); bottom: 1.2rem; z-index: 45; --r: 420px; --ymid: -250px; --dir: 1; }
+@media (max-width: 767px) { .dial { left: auto; right: 1rem; bottom: 1rem; --r: 340px; --ymid: -225px; --dir: -1; } }
 .dial-face {
   display: flex; align-items: center; gap: 0.65rem; padding: 0.35rem 1rem 0.35rem 0.35rem; cursor: pointer;
   border: 1px solid var(--hair); border-radius: 999px; background: rgb(251 250 244 / 0.92);
@@ -216,29 +220,35 @@ button, input, select { font: inherit; color: inherit; }
 .dial-count { font-size: 0.78rem; color: var(--muted); font-family: var(--mono); }
 .dial-stops { list-style: none; margin: 0; padding: 0; position: absolute; left: 35px; bottom: 35px; width: 0; height: 0; }
 @media (max-width: 767px) { .dial-stops { left: auto; right: 35px; } }
+/* the stops sit on a shallow arc like marks on a compass bezel, Chest at the top */
 .dial-stops li {
-  --a: calc(var(--k) * 90deg / 7);
+  --t: calc(var(--k) * 60deg / 7 - 30deg);
+  --x: calc(var(--dir) * (var(--r) - cos(var(--t)) * var(--r)));
+  --y: calc(var(--ymid) + sin(var(--t)) * var(--r));
   position: absolute; left: 0; bottom: 0; width: max-content;
-  transform: translate(calc(-50% + var(--dir) * sin(var(--a)) * var(--r)), calc(50% - cos(var(--a)) * var(--r))) scale(0.6);
+  transform: translate(calc(var(--x) * 0.4), calc(var(--y) * 0.6 + 50%)) scale(0.7);
   opacity: 0; visibility: hidden;
-  transition: transform 380ms var(--ease) calc(var(--k) * 25ms), opacity 260ms var(--ease) calc(var(--k) * 25ms), visibility 0s 400ms;
+  transition: transform 380ms var(--ease) calc((7 - var(--k)) * 25ms), opacity 260ms var(--ease) calc((7 - var(--k)) * 25ms), visibility 0s 400ms;
 }
-.dial.is-open .dial-stops li { opacity: 1; visibility: visible; transform: translate(calc(-50% + var(--dir) * sin(var(--a)) * var(--r)), calc(50% - cos(var(--a)) * var(--r))); transition-delay: calc(var(--k) * 30ms), calc(var(--k) * 30ms), 0s; }
+@media (max-width: 767px) { .dial-stops li { left: auto; right: 0; } }
+.dial.is-open .dial-stops li { opacity: 1; visibility: visible; transform: translate(var(--x), calc(var(--y) + 50%)); transition-delay: calc((7 - var(--k)) * 30ms), calc((7 - var(--k)) * 30ms), 0s; }
 .dial-stops a {
-  display: inline-flex; align-items: center; min-height: 40px; padding: 0.4rem 0.85rem; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0.4rem 0.85rem; border-radius: 999px;
   background: var(--raised); border: 1px solid var(--hair); color: var(--ink); text-decoration: none; font-size: 0.92rem;
   box-shadow: 0 10px 22px -16px rgb(30 42 31 / 0.6);
 }
+.dial-stops a::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--cinnamon); }
 .dial-stops a:hover { border-color: var(--leaf); }
 .dial-stops a[aria-current] { background: var(--leaf); color: var(--raised); border-color: var(--leaf); }
+.dial-stops a[aria-current]::before { background: var(--raised); }
 .dial::before {
-  content: ''; position: absolute; left: 35px; bottom: 35px; width: calc(var(--r) * 2.1); height: calc(var(--r) * 2.1);
-  border-radius: 50%; border: 1px dashed rgb(160 82 45 / 0.45); transform: translate(-50%, 50%) scale(0.3);
-  opacity: 0; pointer-events: none; transition: transform 420ms var(--ease), opacity 300ms var(--ease);
+  content: ''; position: absolute; left: calc(35px + var(--r) - 22px); bottom: calc(35px - var(--ymid));
+  width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%;
+  border-left: 1.5px dashed rgb(160 82 45 / 0.55); transform: translate(-50%, 50%);
+  opacity: 0; pointer-events: none; transition: opacity 300ms var(--ease);
 }
-@media (max-width: 767px) { .dial::before { left: auto; right: 35px; transform: translate(50%, 50%) scale(0.3); } }
-.dial.is-open::before { opacity: 1; transform: translate(-50%, 50%) scale(1); }
-@media (max-width: 767px) { .dial.is-open::before { transform: translate(50%, 50%) scale(1); } }
+@media (max-width: 767px) { .dial::before { left: auto; right: calc(35px + var(--r) - 22px); transform: translate(50%, 50%) scaleX(-1); } }
+.dial.is-open::before { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .dial-needle, .dial-stops li, .dial::before { transition-duration: 1ms !important; } }
 
 /* ---------- section heads ---------- */
